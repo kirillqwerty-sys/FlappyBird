@@ -1,5 +1,6 @@
 package ru.samsung.gamestudio;
 
+import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
 import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.Texture;
@@ -7,17 +8,19 @@ import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 
 public class ScreenGame implements Screen {
+    private int tubeCount = 3;
+    private Tube[] tubes;
 
-    int birdX = 0;
-    int birdY = 0;
-    int birdSpeed = 5;
-    Texture birdTexture;
 
 
     MyGdxGame myGdxGame;
+    Bird bird;
+
     ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
-        birdTexture = new Texture("bird/bird0.png");
+        bird = new Bird(0, MyGdxGame.SCR_HEIGHT / 2, 10, 250, 200);
+
+        initTubes();
     }
 
     @Override
@@ -26,16 +29,28 @@ public class ScreenGame implements Screen {
 
     @Override
     public void render(float delta) {
-        birdX += birdSpeed;
-        birdY += birdSpeed;
+        if (Gdx.input.justTouched()) {
+            bird.onClick();
+        }
+
+        bird.fly();
+        for (Tube tube : tubes) {
+            tube.move();
+        }
 
         ScreenUtils.clear(1, 0, 0, 1);
-        myGdxGame.batch.begin();
-        myGdxGame.batch.draw(birdTexture, 0, 0);
+
         myGdxGame.camera.update();
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
-        myGdxGame.batch.end();
 
+        myGdxGame.batch.begin();
+        bird.draw(myGdxGame.batch);
+
+        for (Tube tube : tubes) {
+            tube.draw(myGdxGame.batch);
+        }
+
+        myGdxGame.batch.end();
     }
 
     @Override
@@ -56,6 +71,18 @@ public class ScreenGame implements Screen {
 
     @Override
     public void dispose() {
-        birdTexture.dispose();
+        bird.dispose();
+
+        for (Tube tube : tubes) {
+            tube.dispose();
+        }
+    }
+
+    private void initTubes() {
+        tubes = new Tube[tubeCount];
+
+        for (int i = 0; i < tubeCount; i++) {
+            tubes[i] = new Tube(tubeCount, i);
+        }
     }
 }

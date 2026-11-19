@@ -7,18 +7,19 @@ import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
 public class MyGdxGame extends Game {
-	SpriteBatch batch;
 
 	public static final int SCR_WIDTH = 1280;
 	public static final int SCR_HEIGHT = 720;
+
+	public SpriteBatch batch;
 	public OrthographicCamera camera;
 
 	ScreenGame screenGame;
 
-
 	@Override
-	public void create () {
+	public void create() {
 		batch = new SpriteBatch();
+
 		camera = new OrthographicCamera();
 		camera.setToOrtho(false, SCR_WIDTH, SCR_HEIGHT);
 
@@ -27,10 +28,9 @@ public class MyGdxGame extends Game {
 	}
 
 	@Override
-	public void dispose () {
+	public void dispose() {
 		screenGame.dispose();
 		batch.dispose();
 	}
-
-
 }
+
