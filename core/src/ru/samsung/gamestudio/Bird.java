@@ -10,7 +10,7 @@ public class Bird {
 
     private int speed;
     private int jumpHeight;
-    private final int maxHeightOfJump = 200;
+    private final int maxHeightOfJump = 90;
     private boolean jump;
 
     private int frameCounter;

@@ -13,6 +13,7 @@ public class ScreenGame implements Screen {
 
 
     private boolean isGameOver;
+    private int gamePoints;
 
 
 
@@ -21,13 +22,14 @@ public class ScreenGame implements Screen {
 
     ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
-        bird = new Bird(0, MyGdxGame.SCR_HEIGHT / 2, 10, 250, 200);
+        bird = new Bird(10, MyGdxGame.SCR_HEIGHT / 2, 10, 250, 200);
 
         initTubes();
     }
 
     @Override
     public void show() {
+        gamePoints = 0;
         isGameOver = false;
     }
 
@@ -44,11 +46,17 @@ public class ScreenGame implements Screen {
         }
         for (Tube tube : tubes) {
             tube.move();
-            if (tube.isHit(bird)){
+            if (tube.isHit(bird)) {
                 System.out.println("hit");
                 isGameOver = true;
-
+            } else if (tube.needAddPoint(bird)) {
+                gamePoints += 1;
+                tube.setPointReceived();
             }
+
+            System.out.println(gamePoints);
+
+
         }
 
         ScreenUtils.clear(1, 0, 0, 1);

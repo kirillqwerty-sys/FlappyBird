@@ -18,6 +18,7 @@ public class Tube {
     private int x;
     private int gapY;
     private int distanceBetweenTubes;
+    private boolean isPointReceived;
 
     private int speed = 10;
     private int width = 200;
@@ -49,6 +50,14 @@ public class Tube {
         return false;
     }
 
+    public boolean needAddPoint(Bird bird) {
+        return bird.getX() > x + width && !isPointReceived;
+    }
+
+    public void setPointReceived() {
+        isPointReceived = true;
+    }
+
     public void draw(Batch batch) {
         batch.draw(textureUpperTube, x, gapY + gapHeight / 2, width, height);
 
@@ -58,8 +67,8 @@ public class Tube {
 
     public void move() {
         x -= speed;
-
         if (x < -width) {
+            isPointReceived = false;
             x = SCR_WIDTH + distanceBetweenTubes;
             gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
         }
