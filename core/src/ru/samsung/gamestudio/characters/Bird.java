@@ -1,7 +1,9 @@
-package ru.samsung.gamestudio;
+package ru.samsung.gamestudio.characters;
 
 import com.badlogic.gdx.graphics.Texture;
 import com.badlogic.gdx.graphics.g2d.Batch;
+
+import ru.samsung.gamestudio.MyGdxGame;
 
 public class Bird {
 

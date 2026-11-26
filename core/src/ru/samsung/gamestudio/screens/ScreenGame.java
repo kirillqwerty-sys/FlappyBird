@@ -1,11 +1,17 @@
-package ru.samsung.gamestudio;
+package ru.samsung.gamestudio.screens;
+
+import static ru.samsung.gamestudio.MyGdxGame.SCR_HEIGHT;
+import static ru.samsung.gamestudio.MyGdxGame.SCR_WIDTH;
 
 import com.badlogic.gdx.Gdx;
 import com.badlogic.gdx.Screen;
-import com.badlogic.gdx.graphics.OrthographicCamera;
-import com.badlogic.gdx.graphics.Texture;
-import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 import com.badlogic.gdx.utils.ScreenUtils;
+
+import ru.samsung.gamestudio.MyGdxGame;
+import ru.samsung.gamestudio.characters.Bird;
+import ru.samsung.gamestudio.characters.Tube;
+import ru.samsung.gamestudio.components.MovingBackground;
+import ru.samsung.gamestudio.components.PointCounter;
 
 public class ScreenGame implements Screen {
     private int tubeCount = 3;
@@ -14,15 +20,20 @@ public class ScreenGame implements Screen {
 
     private boolean isGameOver;
     private int gamePoints;
+    MovingBackground background;
+    PointCounter pointCounter;
+    final int pointCounterMarginTop = 60;
+    final int pointCounterMarginRight = 400;
+
 
 
 
     MyGdxGame myGdxGame;
     Bird bird;
 
-    ScreenGame(MyGdxGame myGdxGame) {
+    public ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
-        bird = new Bird(10, MyGdxGame.SCR_HEIGHT / 2, 10, 250, 200);
+        bird = new Bird(10, SCR_HEIGHT / 2, 10, 250, 200);
 
         initTubes();
     }
@@ -31,6 +42,8 @@ public class ScreenGame implements Screen {
     public void show() {
         gamePoints = 0;
         isGameOver = false;
+        pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
+        background = new MovingBackground();
     }
 
     @Override
@@ -38,7 +51,7 @@ public class ScreenGame implements Screen {
         if (Gdx.input.justTouched()) {
             bird.onClick();
         }
-
+        background.move();
         bird.fly();
         if (!bird.isInField()) {
             System.out.println("not in field");
@@ -57,6 +70,7 @@ public class ScreenGame implements Screen {
             System.out.println(gamePoints);
 
 
+
         }
 
         ScreenUtils.clear(1, 0, 0, 1);
@@ -65,12 +79,13 @@ public class ScreenGame implements Screen {
         myGdxGame.batch.setProjectionMatrix(myGdxGame.camera.combined);
 
         myGdxGame.batch.begin();
+        background.draw(myGdxGame.batch);
         bird.draw(myGdxGame.batch);
 
         for (Tube tube : tubes) {
             tube.draw(myGdxGame.batch);
         }
-
+        pointCounter.draw(myGdxGame.batch, gamePoints);
         myGdxGame.batch.end();
     }
 
@@ -93,6 +108,7 @@ public class ScreenGame implements Screen {
     @Override
     public void dispose() {
         bird.dispose();
+        background.dispose();
 
         for (Tube tube : tubes) {
             tube.dispose();
