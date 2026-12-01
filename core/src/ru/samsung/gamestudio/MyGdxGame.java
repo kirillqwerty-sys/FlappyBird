@@ -5,6 +5,7 @@ import com.badlogic.gdx.graphics.OrthographicCamera;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
 
 import ru.samsung.gamestudio.screens.ScreenGame;
+import ru.samsung.gamestudio.screens.ScreenRestart;
 
 public class MyGdxGame extends Game {
 
@@ -14,7 +15,8 @@ public class MyGdxGame extends Game {
 	public SpriteBatch batch;
 	public OrthographicCamera camera;
 
-	ScreenGame screenGame;
+	public  ScreenGame screenGame;
+	public  ScreenRestart screenRestart;
 
 	@Override
 	public void create() {
@@ -25,6 +27,8 @@ public class MyGdxGame extends Game {
 
 		screenGame = new ScreenGame(this);
 		setScreen(screenGame);
+		screenRestart = new ScreenRestart(this);
+
 	}
 
 	@Override

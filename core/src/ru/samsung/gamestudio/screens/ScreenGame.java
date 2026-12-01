@@ -35,6 +35,9 @@ public class ScreenGame implements Screen {
         this.myGdxGame = myGdxGame;
         bird = new Bird(10, SCR_HEIGHT / 2, 10, 250, 200);
 
+        background = new MovingBackground("background/game_bg.png");
+        pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
+
         initTubes();
     }
 
@@ -42,12 +45,14 @@ public class ScreenGame implements Screen {
     public void show() {
         gamePoints = 0;
         isGameOver = false;
-        pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
-        background = new MovingBackground();
+        bird.setY(SCR_HEIGHT / 2);
+        initTubes();
     }
+
 
     @Override
     public void render(float delta) {
+
         if (Gdx.input.justTouched()) {
             bird.onClick();
         }
@@ -65,13 +70,21 @@ public class ScreenGame implements Screen {
             } else if (tube.needAddPoint(bird)) {
                 gamePoints += 1;
                 tube.setPointReceived();
+
             }
 
             System.out.println(gamePoints);
-
-
-
+            if (isGameOver) {
+                myGdxGame.setScreen(myGdxGame.screenRestart);
+            }
+            if (isGameOver) {
+                myGdxGame.screenRestart.gamePoints = gamePoints;
+                myGdxGame.setScreen(myGdxGame.screenRestart); }
         }
+
+
+
+
 
         ScreenUtils.clear(1, 0, 0, 1);
 
