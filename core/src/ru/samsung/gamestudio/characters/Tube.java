@@ -25,14 +25,19 @@ public class Tube {
     private int speed = 10;
     private int width = 200;
     private int height = 700;
-    private int gapHeight = 400;
+    private int gapHeight;
+
     private int padding = 100;
+
+    public void addSpeed(int add) {
+        speed += add; }
 
 
 
     public Tube(int tubeCount, int tubeIdx) {
         random = new Random();
 
+        gapHeight = 350 + random.nextInt(150);   // 350..499
         gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
         distanceBetweenTubes = (SCR_WIDTH + width) / (tubeCount - 1);
         x = distanceBetweenTubes * tubeIdx + SCR_WIDTH;
@@ -72,6 +77,7 @@ public class Tube {
         if (x < -width) {
             isPointReceived = false;
             x = SCR_WIDTH + distanceBetweenTubes;
+            gapHeight = 350 + random.nextInt(150);   // ← добавить
             gapY = gapHeight / 2 + padding + random.nextInt(SCR_HEIGHT - 2 * (padding + gapHeight / 2));
         }
     }

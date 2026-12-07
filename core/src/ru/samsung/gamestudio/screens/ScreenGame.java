@@ -20,10 +20,13 @@ public class ScreenGame implements Screen {
 
     private boolean isGameOver;
     private int gamePoints;
+    private int pointsSpeedStep = 0;
     MovingBackground background;
     PointCounter pointCounter;
     final int pointCounterMarginTop = 60;
     final int pointCounterMarginRight = 400;
+
+
 
 
 
@@ -33,7 +36,7 @@ public class ScreenGame implements Screen {
 
     public ScreenGame(MyGdxGame myGdxGame) {
         this.myGdxGame = myGdxGame;
-        bird = new Bird(10, SCR_HEIGHT / 2, 10, 250, 200);
+        bird = new Bird(10, SCR_HEIGHT / 2, 10, 200, 150);
 
         background = new MovingBackground("background/game_bg.png");
         pointCounter = new PointCounter(SCR_WIDTH - pointCounterMarginRight, SCR_HEIGHT - pointCounterMarginTop);
@@ -47,6 +50,9 @@ public class ScreenGame implements Screen {
         isGameOver = false;
         bird.setY(SCR_HEIGHT / 2);
         initTubes();
+        gamePoints = 0;
+        pointsSpeedStep = 0;
+
     }
 
 
@@ -55,6 +61,13 @@ public class ScreenGame implements Screen {
 
         if (Gdx.input.justTouched()) {
             bird.onClick();
+        }
+
+        while (pointsSpeedStep * 5 < gamePoints) {
+            pointsSpeedStep++;
+            for (Tube tube : tubes) {
+                tube.addSpeed(2);
+            }
         }
         background.move();
         bird.fly();
@@ -69,9 +82,11 @@ public class ScreenGame implements Screen {
                 isGameOver = true;
             } else if (tube.needAddPoint(bird)) {
                 gamePoints += 1;
+
                 tube.setPointReceived();
 
             }
+
 
             System.out.println(gamePoints);
             if (isGameOver) {
@@ -79,7 +94,10 @@ public class ScreenGame implements Screen {
             }
             if (isGameOver) {
                 myGdxGame.screenRestart.gamePoints = gamePoints;
-                myGdxGame.setScreen(myGdxGame.screenRestart); }
+                myGdxGame.setScreen(myGdxGame.screenRestart);
+            }
+
+
         }
 
 
@@ -94,6 +112,8 @@ public class ScreenGame implements Screen {
         myGdxGame.batch.begin();
         background.draw(myGdxGame.batch);
         bird.draw(myGdxGame.batch);
+        pointCounter.draw(myGdxGame.batch, gamePoints);
+
 
         for (Tube tube : tubes) {
             tube.draw(myGdxGame.batch);
